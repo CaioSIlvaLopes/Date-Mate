@@ -1,0 +1,290 @@
+/* Variáveis Globais */
+:root {
+    --bg-color: #0d0d0d;       /* Fundo quase preto */
+    --text-color: #f2f2f2;     /* Texto off-white */
+    --date-color: #ff7e5f;     /* Laranja Pôr-do-sol (Date) */
+    --mate-color: #00f2fe;     /* Azul Elétrico (Mate) */
+    
+    --card-bg: #1a1a1a;
+    --nav-bg: #121212;
+    --border-subtle: #333333;
+    
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #000; /* Fundo absoluto para telas desktop fora do limite */
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-color);
+    
+    /* Centraliza o App na tela do PC (em mobile, ocupará 100%) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container Simulando Tela do Smartphone */
+.app-container {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header Fixo */
+.app-header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 20;
+}
+
+.app-header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* & Mesclando Date e Mate */
+.ampersand {
+    background: linear-gradient(90deg, var(--date-color), var(--mate-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Feed com rolagem independente */
+.app-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    
+    /* Esconde barra de rolagem mas mantém funcionando */
+    scrollbar-width: none;
+}
+.app-content::-webkit-scrollbar {
+    display: none;
+}
+
+.scroll-spacer {
+    height: 80px; /* Espaço para o nav e FAB não cobrirem o último post */
+}
+
+/* Cards de Rolê */
+.post-card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-subtle);
+}
+
+/* Cabeçalho do Card */
+.post-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--mate-color);
+}
+
+.username {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Imagem de Capa do Card */
+.post-image {
+    width: 100%;
+    height: 220px;
+}
+
+.post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Conteúdo e Tags */
+.post-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.post-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.tag-date {
+    background-color: rgba(255, 126, 95, 0.15);
+    color: var(--date-color);
+    border: 1px solid rgba(255, 126, 95, 0.3);
+}
+
+.tag-mate {
+    background-color: rgba(0, 242, 254, 0.15);
+    color: var(--mate-color);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+}
+
+/* Rodapé do Card */
+.post-footer {
+    padding: 0 16px 16px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.post-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.action-btn:hover {
+    color: var(--date-color);
+    transform: scale(1.1);
+}
+
+/* Bottom Nav Fixa */
+.app-nav {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70px;
+    background-color: var(--nav-bg);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-around; /* Distribui os 3 itens igualmente */
+    align-items: center;
+    padding: 0 16px;
+    z-index: 20;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1; /* Para ocuparem o mesmo espaço */
+    transition: color 0.2s;
+}
+
+.nav-item i {
+    font-size: 1.5rem;
+}
+
+.nav-item span {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.nav-item.active, .nav-item:hover {
+    color: var(--mate-color);
+}
+
+/* FAB Centralizado Acima do Nav */
+.fab {
+    position: absolute;
+    bottom: 45px; /* Sobe um pouco acima do nav (70px altura + FAB overlapping) */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--date-color), var(--mate-color));
+    border: 4px solid var(--bg-color); /* Efeito de recorte em relação ao fundo */
+    color: white;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(255, 126, 95, 0.3);
+    z-index: 30;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fab:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 242, 254, 0.4);
+}
+
+.fab:active {
+    transform: translateX(-50%) scale(0.95);
+}
