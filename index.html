@@ -1,113 +1,105 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Date & Mate - MVP</title>
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date & Mate - Prototipagem</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome para os ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="app-container">
-        
-        <!-- Header Fixo -->
-        <header class="app-header">
-            <h1>Date <span class="ampersand">&</span> Mate</h1>
-            <button class="icon-btn" aria-label="Notificações">
-                <i class="ph ph-bell"></i>
-            </button>
-        </header>
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mate">&</span><span class="logo-text">Mate</span>
+      </div>
+      <div class="notifications">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+    </header>
 
-        <!-- Área de Conteúdo Principal (Feed) -->
-        <main class="app-content">
-            
-            <!-- Card de Rolê 1 -->
-            <article class="post-card">
-                <!-- Cabeçalho do Card com Avatar e @usuario -->
-                <header class="post-header">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="Avatar do usuário" class="avatar">
-                    <span class="username">@mariaclara</span>
-                </header>
-                
-                <div class="post-image">
-                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=600&auto=format&fit=crop" alt="Café no centro">
-                </div>
-                
-                <div class="post-content">
-                    <h2 class="post-title">Café da tarde no centro</h2>
-                    <div class="post-tags">
-                        <span class="tag tag-date">Romântico</span>
-                        <span class="tag tag-mate">Café</span>
-                    </div>
-                </div>
-                
-                <footer class="post-footer">
-                    <div class="post-actions">
-                        <button class="action-btn" aria-label="Curtir"><i class="ph ph-heart"></i></button>
-                        <button class="action-btn" aria-label="Salvar"><i class="ph ph-bookmark-simple"></i></button>
-                    </div>
-                </footer>
-            </article>
+    <!-- Feed de Rolês (Scrollável) -->
+    <main class="feed">
+      
+      <!-- Card 1: Vibe Date (Romântico) -->
+      <article class="card">
+        <div class="card-header">
+          <div class="avatar"></div>
+          <span class="username">@caiosilva</span>
+        </div>
+        <div class="card-cover date-cover">
+           <!-- Espaço para foto do local -->
+        </div>
+        <div class="card-content">
+          <h2 class="card-title">Jantar no Bistrô Escondido</h2>
+          <div class="stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <div class="tags">
+            <span class="tag">Romântico</span>
+            <span class="tag">Luz Baixa</span>
+            <span class="tag">Vinho</span>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-comment"></i>
+            <i class="fa-regular fa-bookmark"></i>
+          </div>
+        </div>
+      </article>
+      
+      <!-- Card 2: Vibe Mate (Amigos/Solo) -->
+      <article class="card">
+        <div class="card-header">
+          <div class="avatar"></div>
+          <span class="username">@usuario_teste</span>
+        </div>
+        <div class="card-cover mate-cover">
+           <!-- Espaço para foto do local/atividade -->
+        </div>
+        <div class="card-content">
+          <h2 class="card-title">Noite de Boardgames</h2>
+          <div class="stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="tags">
+            <span class="tag">Amigos</span>
+            <span class="tag">0800</span>
+            <span class="tag">Competitivo</span>
+          </div>
+          <div class="actions">
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-comment"></i>
+            <i class="fa-regular fa-bookmark"></i>
+          </div>
+        </div>
+      </article>
 
-            <!-- Card de Rolê 2 -->
-            <article class="post-card">
-                <header class="post-header">
-                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100&auto=format&fit=crop" alt="Avatar do usuário" class="avatar">
-                    <span class="username">@joaopedro</span>
-                </header>
-                
-                <div class="post-image">
-                    <img src="https://images.unsplash.com/photo-1493225457224-ad843eb56b7c?q=80&w=600&auto=format&fit=crop" alt="Show ao vivo">
-                </div>
-                
-                <div class="post-content">
-                    <h2 class="post-title">Noite de Jazz ao vivo</h2>
-                    <div class="post-tags">
-                        <span class="tag tag-mate">Agitado</span>
-                        <span class="tag tag-date">Música</span>
-                    </div>
-                </div>
-                
-                <footer class="post-footer">
-                    <div class="post-actions">
-                        <button class="action-btn" aria-label="Curtir"><i class="ph ph-heart"></i></button>
-                        <button class="action-btn" aria-label="Salvar"><i class="ph ph-bookmark-simple"></i></button>
-                    </div>
-                </footer>
-            </article>
+    </main>
 
-            <!-- Espaço extra para scroll livre do rodapé -->
-            <div class="scroll-spacer"></div>
-        </main>
+    <!-- FAB (Floating Action Button) -->
+    <button class="fab">
+      <i class="fa-solid fa-plus"></i>
+    </button>
 
-        <!-- Botão Flutuante (FAB) Centralizado acima da Nav -->
-        <button class="fab" aria-label="Novo Rolê">
-            <i class="ph ph-plus"></i>
-        </button>
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i></a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="#" class="nav-item"><i class="fa-regular fa-user"></i></a>
+    </nav>
 
-        <!-- Bottom Nav Fixa -->
-        <nav class="app-nav">
-            <button class="nav-item active">
-                <i class="ph-fill ph-house"></i>
-                <span>Início</span>
-            </button>
-            <button class="nav-item">
-                <i class="ph ph-magnifying-glass"></i>
-                <span>Buscar</span>
-            </button>
-            <button class="nav-item">
-                <i class="ph ph-user"></i>
-                <span>Perfil</span>
-            </button>
-        </nav>
-
-    </div>
+  </div>
 </body>
 </html>

@@ -1,290 +1,224 @@
-/* Variáveis Globais */
 :root {
-    --bg-color: #0d0d0d;       /* Fundo quase preto */
-    --text-color: #f2f2f2;     /* Texto off-white */
-    --date-color: #ff7e5f;     /* Laranja Pôr-do-sol (Date) */
-    --mate-color: #00f2fe;     /* Azul Elétrico (Mate) */
-    
-    --card-bg: #1a1a1a;
-    --nav-bg: #121212;
-    --border-subtle: #333333;
-    
-    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+  /* Tema Principal: Estética Noturna */
+  --bg-color: #121212;
+  --card-bg: #1E1E1E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A0A0;
+  --border-color: #2A2A2A;
+
+  /* Dualidade de Cores - Date */
+  --date-primary: #FF5A5F; /* Laranja Pôr-do-Sol */
+  --date-secondary: #D90429; /* Vermelho Cereja */
+
+  /* Dualidade de Cores - Mate */
+  --mate-primary: #00A699; /* Verde Mint */
+  --mate-secondary: #007A87; /* Azul Elétrico base */
+
+  /* Gradiente do E Comercial e do FAB */
+  --brand-gradient: linear-gradient(135deg, var(--date-primary) 0%, var(--mate-primary) 100%);
 }
 
-/* Reset Básico */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
-    background-color: #000; /* Fundo absoluto para telas desktop fora do limite */
-    font-family: 'Outfit', sans-serif;
-    color: var(--text-color);
-    
-    /* Centraliza o App na tela do PC (em mobile, ocupará 100%) */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+  background-color: #000; /* Fundo preto puro para simular o exterior do celular */
+  display: flex;
+  justify-content: center;
+  color: var(--text-primary);
+  height: 100vh;
 }
 
-/* Container Simulando Tela do Smartphone */
+/* Simulador de Tela Mobile */
 .app-container {
-    margin: 0 auto;
-    width: 100%;
-    max-width: 420px;
-    height: 100vh;
-    background-color: var(--bg-color);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
+  width: 100%;
+  max-width: 414px; /* Largura média de um smartphone */
+  height: 100%;
+  background-color: var(--bg-color);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #333;
+  border-right: 1px solid #333;
 }
 
-/* Header Fixo */
-.app-header {
-    flex-shrink: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 24px;
-    background-color: var(--nav-bg);
-    border-bottom: 1px solid var(--border-subtle);
-    z-index: 20;
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
 }
 
-.app-header h1 {
-    font-size: 1.4rem;
-    font-weight: 700;
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
-/* & Mesclando Date e Mate */
-.ampersand {
-    background: linear-gradient(90deg, var(--date-color), var(--mate-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
+/* O "&" colorido para refletir o logo minimalista */
+.logo-mate {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-right: 4px;
 }
 
-.icon-btn {
-    background: none;
-    border: none;
-    color: var(--text-color);
-    font-size: 1.5rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    transition: transform 0.2s;
+.notifications i {
+  font-size: 22px;
+  color: var(--text-primary);
 }
 
-.icon-btn:hover {
-    transform: scale(1.1);
+/* Feed */
+.feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  padding-bottom: 90px; /* Espaço para não esconder conteúdo atrás do nav/FAB */
 }
 
-/* Feed com rolagem independente */
-.app-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    
-    /* Esconde barra de rolagem mas mantém funcionando */
-    scrollbar-width: none;
-}
-.app-content::-webkit-scrollbar {
-    display: none;
-}
-
-.scroll-spacer {
-    height: 80px; /* Espaço para o nav e FAB não cobrirem o último post */
+/* Esconde barra de rolagem nativa para visual mais limpo */
+.feed::-webkit-scrollbar {
+  display: none;
 }
 
 /* Cards de Rolê */
-.post-card {
-    background-color: var(--card-bg);
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: var(--shadow-soft);
-    border: 1px solid var(--border-subtle);
+.card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-/* Cabeçalho do Card */
-.post-header {
-    display: flex;
-    align-items: center;
-    padding: 16px;
-    gap: 12px;
+.card-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
 }
 
 .avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--mate-color);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #444;
+  margin-right: 12px;
 }
 
 .username {
-    font-weight: 600;
-    font-size: 0.95rem;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Imagem de Capa do Card */
-.post-image {
-    width: 100%;
-    height: 220px;
+.card-cover {
+  width: 100%;
+  height: 220px;
+  background-color: #333; /* Placeholder para foto real */
 }
 
-.post-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+/* Degradês de fundo temporários para simular as vibes */
+.date-cover {
+  background: linear-gradient(to bottom, #2a1114, var(--date-secondary));
 }
 
-/* Conteúdo e Tags */
-.post-content {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.mate-cover {
+  background: linear-gradient(to bottom, #0a1f24, var(--mate-secondary));
 }
 
-.post-title {
-    font-size: 1.15rem;
-    font-weight: 700;
+.card-content {
+  padding: 16px;
 }
 
-.post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.stars {
+  color: #FFD700; /* Dourado padrão para estrelas */
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* Tags (Pílulas) */
+.tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
 .tag {
-    padding: 4px 12px;
-    border-radius: 100px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
+  background-color: #333;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
-.tag-date {
-    background-color: rgba(255, 126, 95, 0.15);
-    color: var(--date-color);
-    border: 1px solid rgba(255, 126, 95, 0.3);
+/* Ícones de Ação */
+.actions {
+  display: flex;
+  gap: 20px;
+  font-size: 22px;
+  color: var(--text-primary);
 }
 
-.tag-mate {
-    background-color: rgba(0, 242, 254, 0.15);
-    color: var(--mate-color);
-    border: 1px solid rgba(0, 242, 254, 0.3);
+.actions i {
+  cursor: pointer;
 }
 
-/* Rodapé do Card */
-.post-footer {
-    padding: 0 16px 16px;
-    display: flex;
-    justify-content: flex-end;
-}
-
-.post-actions {
-    display: flex;
-    gap: 16px;
-}
-
-.action-btn {
-    background: none;
-    border: none;
-    color: var(--text-color);
-    font-size: 1.5rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    transition: color 0.2s, transform 0.2s;
-}
-
-.action-btn:hover {
-    color: var(--date-color);
-    transform: scale(1.1);
-}
-
-/* Bottom Nav Fixa */
-.app-nav {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 70px;
-    background-color: var(--nav-bg);
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    justify-content: space-around; /* Distribui os 3 itens igualmente */
-    align-items: center;
-    padding: 0 16px;
-    z-index: 20;
+/* Bottom Nav */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 65px;
+  background-color: var(--card-bg);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  z-index: 10;
 }
 
 .nav-item {
-    background: none;
-    border: none;
-    color: #888;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    flex: 1; /* Para ocuparem o mesmo espaço */
-    transition: color 0.2s;
+  color: var(--text-secondary);
+  font-size: 24px;
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-.nav-item i {
-    font-size: 1.5rem;
+.nav-item.active {
+  color: var(--text-primary);
 }
 
-.nav-item span {
-    font-size: 0.75rem;
-    font-weight: 500;
-}
-
-.nav-item.active, .nav-item:hover {
-    color: var(--mate-color);
-}
-
-/* FAB Centralizado Acima do Nav */
+/* FAB - Botão de criar Log */
 .fab {
-    position: absolute;
-    bottom: 45px; /* Sobe um pouco acima do nav (70px altura + FAB overlapping) */
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--date-color), var(--mate-color));
-    border: 4px solid var(--bg-color); /* Efeito de recorte em relação ao fundo */
-    color: white;
-    font-size: 1.8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 8px 16px rgba(255, 126, 95, 0.3);
-    z-index: 30;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.fab:hover {
-    transform: translateX(-50%) scale(1.05);
-    box-shadow: 0 12px 24px rgba(0, 242, 254, 0.4);
-}
-
-.fab:active {
-    transform: translateX(-50%) scale(0.95);
+  position: absolute;
+  bottom: 85px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  color: #FFF;
+  border: none;
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(255, 90, 95, 0.3); /* Brilho com a cor Date */
+  cursor: pointer;
+  z-index: 20;
 }
