@@ -1,0 +1,169 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Enums definidos na documentação
+enum ActivityType {
+  PLACE
+  IDEA
+}
+
+enum CompanyType {
+  DATE
+  FRIENDS
+  SOLO
+}
+
+// --- Tabelas Principais ---
+
+model User {
+  id            String   @id @default(uuid())
+  username      String   @unique
+  email         String   @unique
+  password_hash String
+  name          String
+  bio           String?
+  avatar_url    String?
+  created_at    DateTime @default(now())
+
+  // Relacionamentos
+  logs             Log[]
+  lists            List[]
+  followers        Follow[]        @relation("UserFollowers")
+  following        Follow[]        @relation("UserFollowing")
+  saved_activities SavedActivity[]
+  activity_likes   ActivityLike[]
+
+  @@map("users")
+}
+
+model Activity {
+  id              String       @id @default(uuid())
+  type            ActivityType
+  title           String
+  description     String?
+  google_place_id String?      @unique
+  address         String?
+  latitude        Decimal?
+  longitude       Decimal?
+  image_url       String?
+  created_at      DateTime     @default(now())
+
+  // Relacionamentos
+  logs          Log[]
+  list_items    ListItem[]
+  activity_tags ActivityTag[]
+  saved_by      SavedActivity[]
+  likes         ActivityLike[]
+
+  @@map("activities")
+}
+
+model Log {
+  id           String      @id @default(uuid())
+  user_id      String
+  activity_id  String
+  rating       Decimal
+  review_text  String?
+  date_visited DateTime    @db.Date
+  company_type CompanyType
+  is_public    Boolean     @default(true)
+  likes_count  Int         @default(0)
+  created_at   DateTime    @default(now())
+
+  // Relacionamentos
+  user     User     @relation(fields: [user_id], references: [id])
+  activity Activity @relation(fields: [activity_id], references: [id])
+
+  @@map("logs")
+}
+
+model List {
+  id         String   @id @default(uuid())
+  user_id    String
+  title      String
+  is_public  Boolean  @default(true)
+  created_at DateTime @default(now())
+
+  // Relacionamentos
+  user  User       @relation(fields: [user_id], references: [id])
+  items ListItem[]
+
+  @@map("lists")
+}
+
+model Tag {
+  id   String @id @default(uuid())
+  name String @unique
+
+  // Relacionamentos
+  activities ActivityTag[]
+
+  @@map("tags")
+}
+
+// --- Tabelas Pivô (Relacionamentos NxN) ---
+
+model ListItem {
+  list_id     String
+  activity_id String
+  position    Int
+
+  list     List     @relation(fields: [list_id], references: [id])
+  activity Activity @relation(fields: [activity_id], references: [id])
+
+  @@id([list_id, activity_id])
+  @@map("list_items")
+}
+
+model ActivityTag {
+  activity_id String
+  tag_id      String
+  upvotes     Int    @default(1)
+
+  activity Activity @relation(fields: [activity_id], references: [id])
+  tag      Tag      @relation(fields: [tag_id], references: [id])
+
+  @@id([activity_id, tag_id])
+  @@map("activity_tags")
+}
+
+model Follow {
+  follower_id  String
+  following_id String
+  created_at   DateTime @default(now())
+
+  follower  User @relation("UserFollowing", fields: [follower_id], references: [id])
+  following User @relation("UserFollowers", fields: [following_id], references: [id])
+
+  @@id([follower_id, following_id])
+  @@map("follows")
+}
+
+model SavedActivity {
+  user_id     String
+  activity_id String
+  created_at  DateTime @default(now())
+
+  user     User     @relation(fields: [user_id], references: [id])
+  activity Activity @relation(fields: [activity_id], references: [id])
+
+  @@id([user_id, activity_id])
+  @@map("saved_activities")
+}
+
+model ActivityLike {
+  user_id     String
+  activity_id String
+  created_at  DateTime @default(now())
+
+  user     User     @relation(fields: [user_id], references: [id])
+  activity Activity @relation(fields: [activity_id], references: [id])
+
+  @@id([user_id, activity_id])
+  @@map("activity_likes")
+}
