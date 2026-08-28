@@ -3,7 +3,12 @@ import { prisma } from '../lib/prisma';
 
 export const createActivity = async (req: Request, res: Response) => {
   try {
-    const { type, title, description, google_place_id, address, latitude, longitude, image_url } = req.body;
+    const { type, title, description, google_place_id, address, latitude, longitude } = req.body;
+    let image_url = req.body.image_url;
+
+    if (req.file) {
+      image_url = `/uploads/${req.file.filename}`;
+    }
 
     // Se for um PLACE, verifica a estratégia de cache da documentação para não duplicar
     if (type === 'PLACE' && google_place_id) {
@@ -26,8 +31,8 @@ export const createActivity = async (req: Request, res: Response) => {
         description,
         google_place_id,
         address,
-        latitude,
-        longitude,
+        latitude: latitude ? Number(latitude) : null,
+        longitude: longitude ? Number(longitude) : null,
         image_url
       }
     });

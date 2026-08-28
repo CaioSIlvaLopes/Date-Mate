@@ -76,6 +76,7 @@ model Log {
   review_text  String?
   date_visited DateTime    @db.Date
   company_type CompanyType
+  category     String      @default("mate")
   is_public    Boolean     @default(true)
   likes_count  Int         @default(0)
   created_at   DateTime    @default(now())

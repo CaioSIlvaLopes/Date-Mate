@@ -5,7 +5,7 @@ import { AuthRequest } from '../middlewares/auth.middleware';
 export const createLog = async (req: AuthRequest, res: Response) => {
   try {
     const userId = req.userId; // Injetado pelo authMiddleware
-    const { activity_id, rating, review_text, date_visited, company_type, is_public } = req.body;
+    const { activity_id, rating, review_text, date_visited, company_type, is_public, category } = req.body;
 
     if (!userId) {
       return res.status(401).json({ error: 'Usuário não autenticado.' });
@@ -19,6 +19,7 @@ export const createLog = async (req: AuthRequest, res: Response) => {
         review_text,
         date_visited: new Date(date_visited), // Converte a string de data para o formato do banco
         company_type, // Deve ser 'DATE', 'FRIENDS' ou 'SOLO'
+        category: category ? category.toLowerCase() : 'mate',
         is_public: is_public !== undefined ? is_public : true,
       }
     });
@@ -31,21 +32,80 @@ export const createLog = async (req: AuthRequest, res: Response) => {
 
 export const listFeed = async (req: AuthRequest, res: Response) => {
   try {
+    const { category } = req.query;
+    const whereClause: any = { is_public: true };
+    
+    if (category && category !== 'todos') {
+      whereClause.category = String(category).toLowerCase();
+    }
+
     // Busca os logs públicos, incluindo as informações do usuário e do local/ideia
     const logs = await prisma.log.findMany({
-      where: { is_public: true },
+      where: whereClause,
       orderBy: { created_at: 'desc' },
       include: {
         user: {
           select: { id: true, username: true, name: true, avatar_url: true } // Não retorna a senha
         },
-        activity: true
+        activity: true,
+        likes: true,
+        saves: true,
       }
     });
     
     res.json(logs);
   } catch (error) {
+    console.error('[listFeed Error]:', error);
     res.status(500).json({ error: 'Erro ao carregar o feed.' });
+  }
+};
+
+export const getMyLogs = async (req: AuthRequest, res: Response) => {
+  try {
+    const logs = await prisma.log.findMany({
+      where: { user_id: req.userId },
+      orderBy: { created_at: 'desc' },
+      include: {
+        user: {
+          select: { id: true, username: true, name: true, avatar_url: true }
+        },
+        activity: true,
+        likes: true,
+        saves: true,
+      }
+    });
+    
+    res.json(logs);
+  } catch (error) {
+    console.error('[getMyLogs Error]:', error);
+    res.status(500).json({ error: 'Erro ao carregar seu histórico.' });
+  }
+};
+
+export const getSavedLogs = async (req: AuthRequest, res: Response) => {
+  try {
+    const savedPosts = await prisma.savedPost.findMany({
+      where: { user_id: req.userId },
+      orderBy: { created_at: 'desc' },
+      include: {
+        log: {
+          include: {
+            user: {
+              select: { id: true, username: true, name: true, avatar_url: true }
+            },
+            activity: true,
+            likes: true,
+            saves: true,
+          }
+        }
+      }
+    });
+    
+    const logs = savedPosts.map(s => s.log);
+    res.json(logs);
+  } catch (error) {
+    console.error('[getSavedLogs Error]:', error);
+    res.status(500).json({ error: 'Erro ao carregar salvos.' });
   }
 };
 
@@ -69,6 +129,39 @@ export const deleteLog = async (req: AuthRequest, res: Response) => {
     res.json({ message: 'Post excluído com sucesso.' });
   } catch (error) {
     res.status(500).json({ error: 'Erro ao excluir o post.' });
+  }
+};
+
+export const updateLog = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id } = req.params;
+    const userId = req.userId;
+    const { rating, review_text, category } = req.body;
+
+    const log = await prisma.log.findUnique({ where: { id } });
+
+    if (!log) {
+      return res.status(404).json({ error: 'Post não encontrado.' });
+    }
+
+    if (log.user_id !== userId) {
+      return res.status(403).json({ error: 'Você não tem permissão para editar este post.' });
+    }
+
+    const dataToUpdate: any = {};
+    if (rating !== undefined) dataToUpdate.rating = Number(rating);
+    if (review_text !== undefined) dataToUpdate.review_text = review_text;
+    if (category !== undefined) dataToUpdate.category = category.toLowerCase();
+
+    const updatedLog = await prisma.log.update({
+      where: { id },
+      data: dataToUpdate,
+    });
+
+    res.json(updatedLog);
+  } catch (error) {
+    console.error('[updateLog Error]:', error);
+    res.status(500).json({ error: 'Erro ao atualizar o post.' });
   }
 };
 
