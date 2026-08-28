@@ -37,6 +37,11 @@ model User {
   following        Follow[]        @relation("UserFollowing")
   saved_activities SavedActivity[]
   activity_likes   ActivityLike[]
+  
+  // Relacionamentos Sociais (Feed)
+  likes            Like[]
+  comments         Comment[]
+  saved_posts      SavedPost[]
 
   @@map("users")
 }
@@ -78,6 +83,11 @@ model Log {
   // Relacionamentos
   user     User     @relation(fields: [user_id], references: [id])
   activity Activity @relation(fields: [activity_id], references: [id])
+  
+  // Relacionamentos Sociais
+  likes    Like[]
+  comments Comment[]
+  saves    SavedPost[]
 
   @@map("logs")
 }
@@ -166,4 +176,45 @@ model ActivityLike {
 
   @@id([user_id, activity_id])
   @@map("activity_likes")
+}
+
+// --- Tabelas Sociais do Feed (Logs) ---
+
+model Like {
+  id         String   @id @default(uuid())
+  user_id    String
+  log_id     String
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+  log  Log  @relation(fields: [log_id], references: [id])
+
+  @@unique([user_id, log_id])
+  @@map("likes")
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  text       String
+  user_id    String
+  log_id     String
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+  log  Log  @relation(fields: [log_id], references: [id])
+
+  @@map("comments")
+}
+
+model SavedPost {
+  id         String   @id @default(uuid())
+  user_id    String
+  log_id     String
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+  log  Log  @relation(fields: [log_id], references: [id])
+
+  @@unique([user_id, log_id])
+  @@map("saved_posts")
 }

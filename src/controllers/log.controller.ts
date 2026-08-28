@@ -48,3 +48,111 @@ export const listFeed = async (req: AuthRequest, res: Response) => {
     res.status(500).json({ error: 'Erro ao carregar o feed.' });
   }
 };
+
+export const deleteLog = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id } = req.params;
+    const userId = req.userId;
+
+    const log = await prisma.log.findUnique({ where: { id } });
+
+    if (!log) {
+      return res.status(404).json({ error: 'Post não encontrado.' });
+    }
+
+    if (log.user_id !== userId) {
+      return res.status(403).json({ error: 'Você não tem permissão para excluir este post.' });
+    }
+
+    await prisma.log.delete({ where: { id } });
+
+    res.json({ message: 'Post excluído com sucesso.' });
+  } catch (error) {
+    res.status(500).json({ error: 'Erro ao excluir o post.' });
+  }
+};
+
+// --- MOTOR SOCIAL ---
+
+export const toggleLike = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id: log_id } = req.params;
+    const user_id = req.userId!;
+
+    const existingLike = await prisma.like.findUnique({
+      where: { user_id_log_id: { user_id, log_id } },
+    });
+
+    if (existingLike) {
+      await prisma.like.delete({ where: { id: existingLike.id } });
+      await prisma.log.update({ where: { id: log_id }, data: { likes_count: { decrement: 1 } } });
+      return res.json({ liked: false });
+    } else {
+      await prisma.like.create({ data: { user_id, log_id } });
+      await prisma.log.update({ where: { id: log_id }, data: { likes_count: { increment: 1 } } });
+      return res.json({ liked: true });
+    }
+  } catch (error) {
+    console.error('[toggleLike Error]:', error);
+    res.status(500).json({ error: 'Erro ao processar curtida' });
+  }
+};
+
+export const toggleSave = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id: log_id } = req.params;
+    const user_id = req.userId!;
+
+    const existingSave = await prisma.savedPost.findUnique({
+      where: { user_id_log_id: { user_id, log_id } },
+    });
+
+    if (existingSave) {
+      await prisma.savedPost.delete({ where: { id: existingSave.id } });
+      return res.json({ saved: false });
+    } else {
+      await prisma.savedPost.create({ data: { user_id, log_id } });
+      return res.json({ saved: true });
+    }
+  } catch (error) {
+    console.error('[toggleSave Error]:', error);
+    res.status(500).json({ error: 'Erro ao processar save' });
+  }
+};
+
+export const addComment = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id: log_id } = req.params;
+    const user_id = req.userId!;
+    const { text } = req.body;
+
+    if (!text) return res.status(400).json({ error: 'Texto é obrigatório' });
+
+    const comment = await prisma.comment.create({
+      data: { text, user_id, log_id },
+      include: { user: { select: { name: true, username: true, avatar_url: true } } }
+    });
+
+    res.status(201).json(comment);
+  } catch (error) {
+    console.error('[addComment Error]:', error);
+    res.status(500).json({ error: 'Erro ao adicionar comentário' });
+  }
+};
+
+export const getComments = async (req: AuthRequest, res: Response) => {
+  try {
+    const { id: log_id } = req.params;
+
+    const comments = await prisma.comment.findMany({
+      where: { log_id },
+      include: { user: { select: { name: true, username: true, avatar_url: true } } },
+      orderBy: { created_at: 'asc' }
+    });
+
+    res.json(comments);
+  } catch (error) {
+    console.error('[getComments Error]:', error);
+    res.status(500).json({ error: 'Erro ao buscar comentários' });
+  }
+};

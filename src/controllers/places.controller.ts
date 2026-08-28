@@ -12,7 +12,21 @@ export const searchGooglePlaces = async (req: AuthRequest, res: Response) => {
     }
 
     if (!GOOGLE_API_KEY) {
-      return res.status(500).json({ error: 'Chave da API do Google não configurada no servidor.' });
+      // Fallback para testes sem chave da API configurada
+      return res.json([
+        {
+          type: 'PLACE',
+          google_place_id: 'mock_1_' + Date.now(),
+          title: `[Mock] ${query} - Opção 1`,
+          address: 'Endereço fictício para testes, 123',
+        },
+        {
+          type: 'PLACE',
+          google_place_id: 'mock_2_' + Date.now(),
+          title: `[Mock] ${query} - Opção 2`,
+          address: 'Outro endereço fictício, 456',
+        }
+      ]);
     }
 
     // Chamada para a Text Search API do Google

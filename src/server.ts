@@ -1,16 +1,19 @@
 import express from 'express';
+import cors from 'cors';
 import authRoutes from './routes/auth.routes';
 import { prisma } from './lib/prisma';
 import activityRoutes from './routes/activity.routes';
 import logRoutes from './routes/log.routes';
 import followRoutes from './routes/follow.routes';
 import watchlistRoutes from './routes/watchlist.routes';
+
 // Nas importações:
 import placesRoutes from './routes/places.routes';
+import { authMiddleware } from './middlewares/auth.middleware';
 
 const app = express();
 
-
+app.use(cors());
 app.use(express.json());
 
 // Rota de teste básica
@@ -28,21 +31,34 @@ app.get('/users', async (req, res) => {
   }
 });
 
-// Conecte a rota
+// Busca os dados do usuário autenticado atual
+app.get('/users/me', authMiddleware, async (req: any, res) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: { id: true, name: true, username: true, email: true, avatar_url: true }
+    });
+    
+    if (!user) {
+      return res.status(404).json({ error: 'Usuário não encontrado' });
+    }
+    
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ error: 'Erro interno ao buscar usuário' });
+  }
+});
+
+// Conecte as rotas
 app.use('/auth', authRoutes);
+app.use('/activities', activityRoutes);
+app.use('/logs', logRoutes);
+app.use('/follows', followRoutes);
+app.use('/watchlist', watchlistRoutes);
+app.use('/places', placesRoutes);
 
 const PORT = process.env.PORT || 3333;
 
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT} 🚀`);
 });
-
-app.use('/activities', activityRoutes);
-
-app.use('/logs', logRoutes);
-
-app.use('/follows', followRoutes);
-
-app.use('/watchlist', watchlistRoutes);
-
-app.use('/places', placesRoutes);

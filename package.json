@@ -20,6 +20,7 @@
   "homepage": "https://github.com/CaioSIlvaLopes/Date-Mate#readme",
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.2.0",
@@ -29,11 +30,16 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@expo/metro-runtime": "~57.0.13",
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "expo": "^57.0.16",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "pg": "^8.23.0"
+    "pg": "^8.23.0",
+    "react-dom": "19.2.3",
+    "react-native-web": "^0.21.2"
   }
 }
