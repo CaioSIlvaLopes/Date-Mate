@@ -1,0 +1,10 @@
+{
+  "android": {
+    "package": "com.anonymous.date_mate"
+  },
+  "extra": {
+    "eas": {
+      "projectId": "14b40a20-cb9b-4b1f-8f9d-d731623c218d"
+    }
+  }
+}

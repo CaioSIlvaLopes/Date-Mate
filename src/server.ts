@@ -10,6 +10,7 @@ import watchlistRoutes from './routes/watchlist.routes';
 // Nas importações:
 import placesRoutes from './routes/places.routes';
 import userRoutes from './routes/user.routes';
+import { collectionRoutes } from './routes/collection.routes';
 import { authMiddleware } from './middlewares/auth.middleware';
 
 const app = express();
@@ -61,6 +62,7 @@ app.use('/follows', followRoutes);
 app.use('/watchlist', watchlistRoutes);
 app.use('/places', placesRoutes);
 app.use('/users', userRoutes);
+app.use('/collections', collectionRoutes);
 
 const PORT = process.env.PORT || 3333;
 

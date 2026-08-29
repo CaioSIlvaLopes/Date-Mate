@@ -32,11 +32,20 @@ export const createLog = async (req: AuthRequest, res: Response) => {
 
 export const listFeed = async (req: AuthRequest, res: Response) => {
   try {
-    const { category } = req.query;
+    const { category, scope } = req.query;
     const whereClause: any = { is_public: true };
     
     if (category && category !== 'todos') {
       whereClause.category = String(category).toLowerCase();
+    }
+
+    if (scope === 'following' && req.userId) {
+      const following = await prisma.follow.findMany({
+        where: { follower_id: req.userId },
+        select: { following_id: true }
+      });
+      const followingIds = following.map(f => f.following_id);
+      whereClause.user_id = { in: followingIds };
     }
 
     // Busca os logs públicos, incluindo as informações do usuário e do local/ideia

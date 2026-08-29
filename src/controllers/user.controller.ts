@@ -2,6 +2,40 @@ import { Response } from 'express';
 import { prisma } from '../lib/prisma';
 import { AuthRequest } from '../middlewares/auth.middleware';
 
+export const toggleFollow = async (req: AuthRequest, res: Response) => {
+  try {
+    const following_id = req.params.id;
+    const follower_id = req.userId!;
+
+    if (follower_id === following_id) {
+      return res.status(400).json({ error: 'Você não pode seguir a si mesmo.' });
+    }
+
+    const existingFollow = await prisma.follow.findUnique({
+      where: {
+        follower_id_following_id: { follower_id, following_id }
+      }
+    });
+
+    if (existingFollow) {
+      await prisma.follow.delete({
+        where: {
+          follower_id_following_id: { follower_id, following_id }
+        }
+      });
+      return res.json({ isFollowing: false });
+    } else {
+      await prisma.follow.create({
+        data: { follower_id, following_id }
+      });
+      return res.json({ isFollowing: true });
+    }
+  } catch (error) {
+    console.error('[toggleFollow Error]:', error);
+    res.status(500).json({ error: 'Erro ao processar o follow.' });
+  }
+};
+
 export const getPublicProfile = async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params;
@@ -26,7 +60,17 @@ export const getPublicProfile = async (req: AuthRequest, res: Response) => {
       }
     });
 
-    res.json({ user, logs });
+    let isFollowing = false;
+    if (req.userId) {
+      const follow = await prisma.follow.findUnique({
+        where: {
+          follower_id_following_id: { follower_id: req.userId, following_id: id }
+        }
+      });
+      isFollowing = !!follow;
+    }
+
+    res.json({ user, logs, isFollowing });
   } catch (error) {
     console.error('[getPublicProfile Error]:', error);
     res.status(500).json({ error: 'Erro ao carregar perfil público' });

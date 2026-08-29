@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getPublicProfile, updateProfile } from '../controllers/user.controller';
+import { getPublicProfile, updateProfile, toggleFollow } from '../controllers/user.controller';
 import { authMiddleware } from '../middlewares/auth.middleware';
 import multer from 'multer';
 import path from 'path';
@@ -26,5 +26,6 @@ router.use(authMiddleware);
 
 router.put('/me', upload.single('avatar'), updateProfile);
 router.get('/:id/profile', getPublicProfile);
+router.post('/:id/follow', toggleFollow);
 
 export default router;
